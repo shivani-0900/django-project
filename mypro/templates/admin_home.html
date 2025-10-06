@@ -1,0 +1,101 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <title>admin home</title>
+    <!-- Required meta tags -->
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+
+    <!-- Bootstrap CSS v5.3.2 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        /* Hero Section Styling */
+        .hero-section {
+            position: relative;
+            width: 100%;
+            height: 600px; /* Increased height */
+            background: url("{% static 'assets/images/work-process-bg.png' %}") no-repeat center center/cover;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: rgb(17, 17, 17);
+            overflow: hidden;
+            margin-top: 20px;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: rgba(132, 33, 224, 0); /* Dark overlay for readability */
+        }
+
+        /* Animated Heading */
+        .hero-text {
+            position: relative;
+            z-index: 2;
+            font-size: 5rem; /* Bigger font */
+            font-weight: bold;
+            font-family: "Brush Script MT", cursive; /* Cursive font */
+            opacity: 0;
+            transform: translateX(-100%); /* Start from left */
+            animation: slideInLeft 1.5s ease-out forwards; /* Animation */
+        }
+
+        /* Enlarged & Animated Paragraph */
+        .hero-description {
+            position: relative;
+            z-index: 2;
+            font-size: 2rem; /* Increased font size */
+            font-weight: 500;
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+            opacity: 0;
+            transform: translateX(100%); /* Start from right */
+            animation: slideInRight 1.5s ease-out forwards 0.5s; /* Delayed animation */
+        }
+
+        /* Left-to-Right Animation */
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-100%);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Right-to-Left Animation */
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(100%);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+   {% include 'admin_nav.html' %}
+
+    <!-- Hero Section -->
+    <div class="hero-section">
+        <div class="hero-overlay"></div> <!-- Dark overlay -->
+        <h1 class="hero-text">Welcome to Admin Homepage</h1>
+        <p class="hero-description">Admin Panel – Your gateway to efficient student and teacher management.</p>
+    </div>
+
+    <!-- Bootstrap JavaScript Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.min.js"></script>
+</body>
+</html>

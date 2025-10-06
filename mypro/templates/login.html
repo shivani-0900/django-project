@@ -1,0 +1,102 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+	<title>login</title>
+	<link rel="stylesheet" type="text/css" href="{% static 'assets/css/login.css' %}">
+	<link href="https://fonts.googleapis.com/css2?family=Jost:wght@500&display=swap" rel="stylesheet">
+	
+    
+<style>
+	
+	/* Custom Alert Box Styling */
+	.custom-alert {
+		display: none;
+		position: fixed;
+		top: 50%;
+		left: 50%;
+		transform: translate(-50%, -50%);
+		background-color: #ff4d4d;
+		color: white;
+		padding: 15px 20px;
+		border-radius: 10px;
+		font-size: 16px;
+		font-weight: bold;
+		text-align: center;
+		width: 300px;
+		box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.2);
+		z-index: 1000;
+	}
+
+	.custom-alert button {
+		margin-top: 10px;
+		padding: 5px 10px;
+		border: none;
+		background: white;
+		color: #ff4d4d;
+		font-weight: bold;
+		cursor: pointer;
+		border-radius: 5px;
+	}
+
+	.custom-alert button:hover {
+		background: #f1f1f1;
+	}
+	
+	
+</style>
+</head>
+<body>
+		
+	<div class="main">  	
+		<input type="checkbox" id="chk" aria-hidden="true">
+
+			<div class="signup">
+				<form>
+					<label for="chk" aria-hidden="true"></label>
+					{% if messages %}
+                    {% for message in messages %}
+                        <p id="error-message" style="display: none;">{{ message }}</p>
+                    {% endfor %}
+                {% endif %}
+
+				</form>
+			</div>
+
+			<div class="login">
+				<form method="post">
+               {% csrf_token %}
+					<label for="chk" aria-hidden="true">LOGIN</label>
+					<input type="text" name="lname" placeholder="Username" required="">
+					<input type="password" name="lpwd" placeholder="Password" required="">
+					<div style="display: flex; justify-content: center; align-items: center; margin-top: 10px;">
+						<a href="/forget" style="text-decoration: none; font-size: 14px; color: #007bff;">Forgot your password?</a>
+					</div>
+					<button>Login</button>
+					
+				</form>
+			</div>
+	</div>
+	<div id="custom-alert" class="custom-alert">
+        <span id="alert-text"></span><br>
+        <button onclick="closeAlert()">OK</button>
+    </div>
+	<script>
+        window.onload = function() {
+            let errorMessage = document.getElementById("error-message");
+            let alertBox = document.getElementById("custom-alert");
+            let alertText = document.getElementById("alert-text");
+
+            if (errorMessage) {
+                alertText.innerText = errorMessage.innerText; // Set message
+                alertBox.style.display = "block"; // Show alert
+            }
+        };
+
+        function closeAlert() {
+            document.getElementById("custom-alert").style.display = "none";
+        }
+    </script>
+	
+</body>
+</html>

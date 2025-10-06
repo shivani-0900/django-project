@@ -1,0 +1,111 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>add teacherr</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/simple-line-icons/2.4.1/css/simple-line-icons.min.css">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+    <link rel="stylesheet" href="{% static 'assets/css/register.css' %}">
+    <style>
+        .gender-group {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-left: 50px;
+        }
+        .gender-group label {
+            font-weight: 30px;
+            margin-right:60px;
+        }
+        .form-check {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+    </style>
+</head>
+<body>
+    {% include 'teacher_nave.html' %}
+    
+    <div class="registration-form" style="background-color: white;">
+        <form method="post" action="/edittech/{{tech.id}}" onsubmit="showAlert(event)">
+            {% csrf_token %}
+            <div class="form-icon text-center">
+                <span><i class="icon icon-user"></i></span>
+            </div>
+            <h2 class="text-center" style="color: #b43af1; font-family: 'Poppins', sans-serif; font-weight: bold; font-size: 28px;">
+                 Edit Your Profile
+            </h2>
+            
+                     
+            <div class="form-group">
+                <input type="text" class="form-control item" id="fullname" name="fname" placeholder="Full Name" value="{{tech.fullname}}">
+            </div>
+            
+            
+            <div class="form-group">
+                <input type="email" class="form-control item" id="email" name="uemail" placeholder="Email"value="{{tech.email}}" required>
+            </div>
+            
+            <div class="form-group">
+                <input type="tel" class="form-control item" id="phone-number" name="uphone" placeholder="Phone Number"value="{{tech.phone}}" required>
+            </div>
+            <div class="form-group">
+                <input type="text" class="form-control item" id="dept" name="dep" placeholder="Department" value="{{tech.department}}"required>
+            </div>
+            <div class="form-group">
+                <input type="text" class="form-control item" id="qli" name="qua" placeholder="Qualification"value="{{tech.qualification}}" required>
+            </div>
+            <div class="form-group gender-group">
+                <label>Gender:</label>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="gender" id="male" value="male" 
+                        {% if tech.gender == "male" %} checked {% endif %} required>
+                    <label class="form-check-label" for="male">Male</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="gender" id="female" value="female" 
+                        {% if tech.gender == "female" %} checked {% endif %} required>
+                    <label class="form-check-label" for="female">Female</label>
+                </div>
+            </div>
+            
+            
+            <div class="form-group">
+                <input type="text" class="form-control item" id="birth-date" name="udob" placeholder="Birth Date" value="{{tech.dob|date:'Y-m-d'}}"required>
+            </div>
+            
+            
+            <div class="form-group">
+                <button type="submit" class="btn btn-block create-account">Edit</button>
+                <button type="submit" class="btn btn-block create-account"><a href="/cancell" style="text-decoration: none;color:white">Cancel</a>
+                </button>
+            </div>
+        </form>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        function showAlert(event) {
+            event.preventDefault(); // Prevents form from submitting immediately
+    
+            Swal.fire({
+                title: "Success!",
+                text: "Profile updated successfull !",
+                icon: "success",
+                confirmButtonText: "OK"
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    event.target.submit(); // Submits the form after clicking OK
+                }
+            });
+        }
+    </script>
+    <script src="https://code.jquery.com/jquery-3.2.1.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.15/jquery.mask.min.js"></script>
+    <script src="{% static 'assets/js/script.js' %}"></script>
+</body>
+</html>

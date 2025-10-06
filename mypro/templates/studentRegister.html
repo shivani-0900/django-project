@@ -1,0 +1,194 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Student Registration </title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/simple-line-icons/2.4.1/css/simple-line-icons.min.css">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+    <link rel="stylesheet" href="{% static 'assets/css/register.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'assets/css/bootstrap.min.css' %}">
+
+    <link rel="stylesheet" type="text/css" href="{% static 'assets/css/font-awesome.css' %}">
+
+    <link rel="stylesheet" href="{% static 'assets/css/templatemo-softy-pinko.css' %}">
+    <style>
+        .gender-group {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-left: 50px;
+        }
+        .gender-group label {
+            font-weight: 30px;
+            margin-right:60px;
+        }
+        .form-check {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        body{
+            background-color:linear-gradient(to bottom, #b47fea, #a620e4, #dd9cee);
+        }
+        .registration-form {
+            margin-top: 100px; /* Adjust the value as needed */
+        }
+        .registration-form {
+            margin-top: 80px; /* Adjust for desired spacing */
+        }
+        .header-area {
+            position:relative;
+            top: 30px;
+            width: 100%;
+            background:transparent;
+            z-index: 1000;
+            transition: top 0.3s;
+        }
+        
+        .scrolled-up {
+            top: -80px; /* Adjust based on navbar height */
+        }
+        
+    </style>
+</head>
+<body>
+    <div id="preloader">
+        <div class="jumper">
+            <div></div>
+            <div></div>
+            <div></div>
+        </div>
+    </div>  
+    <!-- ***** Preloader End ***** -->
+    
+    
+    <!-- ***** Header Area Start ***** -->
+    <header class="header-area header-sticky">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <nav class="main-nav">
+                        <!-- ***** Logo Start ***** -->
+                        <a href="#" class="logo">
+                            
+                            <h2 style="font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+                            font-size:27px;color:rgb(181, 14, 228)">Student Management System</h2>
+                            
+                        </a>
+                        <!-- ***** Logo End ***** -->
+                        <!-- ***** Menu Start ***** -->
+                        <ul class="nav">
+                            <li><a href="" >Home</a></li>
+                            
+                            <li><a href="/log">Login</a></li>
+                            <li><a class="active" href="/reg">Register</a></li>
+                        </ul>
+                        <a class='menu-trigger'>
+                            <span>Menu</span>
+                        </a>
+                        <!-- ***** Menu End ***** -->
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </header>
+    <div class="registration-form">
+        <form action="" method="post" onsubmit="showConfirmation(event)">
+            {% csrf_token %}
+            <div class="form-icon text-center">
+                <span><i class="icon icon-user"></i></span>
+            </div>
+            <h2 class="text-center" style="color: #b43af1; font-family: 'Poppins', sans-serif; font-weight: bold; font-size: 28px;">
+               Student Registration
+            </h2>
+            
+            <div class="form-group">
+                <input type="text" class="form-control item" id="fullnam" name="ffname" placeholder="Full Name" required>
+            </div>
+            
+            <div class="form-group">
+                <input type="email" class="form-control item" id="email" name="uemail" placeholder="Email" required>
+            </div>
+            
+            <div class="form-group">
+                <input type="tel" class="form-control item" id="phone-number" name="uphone" placeholder="Phone Number" required>
+            </div>
+            
+            <div class="form-group">
+                <input type="text" class="form-control item" id="dept" name="dep" placeholder="Department" required>
+            </div>
+            
+            <div class="form-group gender-group">
+                <label>Gender:</label>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="gender" id="male" value="male" required>
+                    <label class="form-check-label" for="male">Male</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="gender" id="female" value="female" required>
+                    <label class="form-check-label" for="female">Female</label>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <input type="text" class="form-control item" id="birth-date" name="udob" placeholder="Birth Date" required>
+            </div>
+            <div class="form-group">
+                <input type="text" class="form-control item" id="username" name="usname" placeholder="Username" required>
+            </div>
+            <div class="form-group">
+                <input type="password" class="form-control item" id="password" name="upwd" placeholder="Password" required>
+            </div>
+            
+            <div class="form-group">
+                <input type="password" class="form-control item" id="confirm-password" name="ucpwd" placeholder="Confirm Password" required>
+            </div>
+            
+            <div class="form-group">
+                <button type="submit" class="btn btn-block create-account">Register</button>
+            </div>
+        </form>
+        
+        <!-- Include SweetAlert2 CDN -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script>
+    function showConfirmation(event) {
+        event.preventDefault(); // Prevent form from submitting immediately
+
+        Swal.fire({
+            title: "Registration Submitted!",
+            text: "Your registration has been received. Please wait for admin approval.",
+            icon: "success",
+            confirmButtonText: "OK",
+            allowOutsideClick: false
+        }).then((result) => {
+            if (result.isConfirmed) {
+                event.target.submit(); // Submit the form after clicking OK
+            }
+        });
+    }
+</script>
+    
+    <script src="https://code.jquery.com/jquery-3.2.1.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.15/jquery.mask.min.js"></script>
+    <script src="{% static 'assets/js/script.js' %}"></script>
+    <script src="{% static 'assets/js/jquery-2.1.0.min.js' %}"></script>
+
+    <!-- Bootstrap -->
+    <script src="{% static 'assets/js/popper.js' %}"></script>
+    <script src="{% static 'assets/js/bootstrap.min.js' %}"></script>
+
+    <!-- Plugins -->
+    <script src="{% static 'assets/js/scrollreveal.min.js' %}"></script>
+    <script src="{% static 'assets/js/waypoints.min.js' %}"></script>
+    <script src="{% static 'assets/js/jquery.counterup.min.js' %}"></script>
+    <script src="{% static 'assets/js/imgfix.min.js' %}"></script> 
+    
+    <!-- Global Init -->
+    <script src="{% static 'assets/js/custom.js' %}"></script>
+</body>
+</html>

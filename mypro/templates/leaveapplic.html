@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leave Application</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous" />
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <style>
+        /* Navbar Styles */
+        .navbar {
+            background-color: #a032ef;
+            padding: 20px;
+        }
+        .navbar-brand {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+        }
+        .btn-custom {
+            background-color: transparent;
+            color: white;
+            font-weight: bold;
+            border: solid rgb(246, 243, 247);
+            border-radius: 25px;
+            padding: 10px 20px;
+            transition: 0.3s ease-in-out;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-custom:hover {
+            background-color: white;
+            color: #6a0dad;
+            transform: scale(1.05);
+        }
+        #log:hover {
+            background-color: rgb(243, 4, 4);
+            color: #6a0dad;
+            transform: scale(1.05);
+        }
+
+        /* Form Styles */
+        .form-container {
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 30px;
+            border-radius: 12px;
+            background: #ffffff;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        .form-container h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #6a0dad;
+        }
+        .form-label {
+            font-weight: bold;
+            color: #333;
+        }
+        .form-control, .form-select {
+            border-radius: 8px;
+            padding: 10px;
+        }
+        .btn-submit {
+            background: linear-gradient(135deg, #6a0dad, #a032ef);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: 0.3s ease-in-out;
+            display: block;
+            width: 100%;
+            text-align: center;
+        }
+        .btn-submit:hover {
+            background: linear-gradient(135deg, #a032ef, #6a0dad);
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/studhome">Student Home</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <a class="btn btn-custom me-2" href="/editProstud">Edit Profile</a>
+                <a class="btn btn-custom me-2" href="/studviewteach">View Teacher</a>
+                <a class="btn btn-custom me-2" href="/leave">Apply Leave</a>
+                <a class="btn btn-custom" id="log" href="/out">Logout</a>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Leave Application Form -->
+    <div class="container">
+        <div class="form-container">
+            <h2>Leave Application</h2>
+            <form id="leaveForm" action="" method="post">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label for="name" class="form-label">Name</label>
+                    <input type="text" id="name" name="name" class="form-control" value="{{leave.fullname}}" required>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="date_application" class="form-label">Date of Application</label>
+                        <input type="date" id="date_application" name="date_application" class="form-control" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="no_of_days" class="form-label">Number of Days</label>
+                        <input type="number" id="no_of_days" name="no_of_days" class="form-control" required>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="from_date" class="form-label">From Date</label>
+                        <input type="date" id="from_date" name="from_date" class="form-control" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="to_date" class="form-label">To Date</label>
+                        <input type="date" id="to_date" name="to_date" class="form-control" required>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="reason" class="form-label">Reason</label>
+                    <textarea id="reason" name="reason" rows="3" class="form-control" required></textarea>
+                </div>
+
+                <!-- Teacher In Charge Dropdown -->
+                <div class="mb-3">
+                    <label for="teacher_in_charge" class="form-label">Teacher In Charge</label>
+                    <select id="teacher_in_charge" name="charge" class="form-select" required>
+                        <option value="" disabled selected>Select Teacher</option>
+                        {% for i in data %}   
+                        <option value="{{i.id}}">{{i.fullname}}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-submit" onclick="submitForm(event)">Submit</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- SweetAlert on Form Submit -->
+    <script>
+        function submitForm(event) {
+            event.preventDefault(); // Prevent form submission
+
+            Swal.fire({
+                title: "Success!",
+                text: "Leave application submitted successfully!",
+                icon: "success",
+                confirmButtonText: "OK"
+            }).then(() => {
+                document.getElementById("leaveForm").submit(); // Submit form after alert
+            });
+        }
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+</body>
+</html>

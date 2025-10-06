@@ -1,0 +1,117 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>add teacherr</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/simple-line-icons/2.4.1/css/simple-line-icons.min.css">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+    <link rel="stylesheet" href="{% static 'assets/css/register.css' %}">
+    <style>
+        .gender-group {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-left: 50px;
+        }
+        .gender-group label {
+            font-weight: 30px;
+            margin-right:60px;
+        }
+        .form-check {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+    </style>
+</head>
+<body>
+    {% include 'admin_nav.html' %}
+    
+    <div class="registration-form" style="background-color: white;">
+        <form method="post" onsubmit="showAlert(event)">
+            {% csrf_token %}
+            <div class="form-icon text-center">
+                <span><i class="icon icon-user"></i></span>
+            </div>
+            <h2 class="text-center" style="color: #b43af1; font-family: 'Poppins', sans-serif; font-weight: bold; font-size: 28px;">
+                 Teacher Registration
+            </h2>
+            
+                        
+            <div class="form-group">
+                <input type="text" class="form-control item" id="fullname" name="fname" placeholder="Full Name" required>
+            </div>
+            
+            
+            <div class="form-group">
+                <input type="email" class="form-control item" id="email" name="uemail" placeholder="Email" required>
+            </div>
+            
+            <div class="form-group">
+                <input type="text" class="form-control item" id="phone-number" name="uphone" placeholder="Phone Number" required>
+            </div>
+            
+            <div class="form-group">
+                <input type="text" class="form-control item" id="dept" name="dep" placeholder="Department" required>
+            </div>
+            <div class="form-group">
+                <input type="text" class="form-control item" id="qli" name="qua" placeholder="Qualification" required>
+            </div>
+            <div class="form-group gender-group">
+                <label>Gender:</label>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="gender" id="male" value="male" required>
+                    <label class="form-check-label" for="male">Male</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="gender" id="female" value="female" required>
+                    <label class="form-check-label" for="female">Female</label>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <input type="text" class="form-control item" id="birth-date" name="udob" placeholder="Birth Date" required>
+            </div>
+            <div class="form-group">
+                <input type="text" class="form-control item" id="username" name="usname" placeholder="Username" required>
+            </div>
+            
+            <div class="form-group">
+                <input type="password" class="form-control item" id="password" name="upwd" placeholder="Password" required>
+            </div>
+            
+            <div class="form-group">
+                <input type="password" class="form-control item" id="confirm-password" name="ucpwd" placeholder="Confirm Password" required>
+            </div>
+            
+            <div class="form-group">
+                <button type="submit" class="btn btn-block create-account">Register</button>
+            </div>
+        </form>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        function showAlert(event) {
+            event.preventDefault(); // Prevents form from submitting immediately
+    
+            Swal.fire({
+                title: "Success!",
+                text: "Teacher added successfully!",
+                icon: "success",
+                confirmButtonText: "OK"
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    event.target.submit(); // Submits the form after clicking OK
+                }
+            });
+        }
+    </script>
+    <script src="https://code.jquery.com/jquery-3.2.1.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.15/jquery.mask.min.js"></script>
+    <script src="{% static 'assets/js/script.js' %}"></script>
+</body>
+</html>
